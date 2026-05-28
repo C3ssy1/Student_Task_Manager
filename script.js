@@ -148,13 +148,10 @@ class TaskManager {
         // Clear password field after sign-up for privacy
         document.getElementById('authPassword').value = '';
 
-        this.setAuthStatus('Account created successfully.');
-        alert('Account created successfully.');
-
-        // If email confirmation is required, inform the user
         if (!data.session) {
-            this.setAuthStatus('Account created successfully. Check your email for a confirmation link if email confirmation is enabled.');
-            alert('Account created. Check your email for a confirmation link if email confirmation is enabled.');
+            this.setAuthStatus('Account created. Please check your email for a confirmation link. After clicking the link, you can return here to see the result.');
+        } else {
+            this.setAuthStatus('Account created successfully. You are signed in now.');
         }
     }
 
